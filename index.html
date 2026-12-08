@@ -250,8 +250,11 @@ body :is(a[href],button:enabled) {cursor:var(--cursor-hand)}
 .stop-role{grid-column:1/-1;margin-top:8px}.project-result{grid-row:1/span 2}
 }
 #about-heading:focus, #projects-title:focus,
-html[data-pointer-nav] :is(.links a,.project-link):focus {outline:none}
+html:not([data-keyboard-nav]) :is(.links a,.project-link):focus {outline:none}
 :is(.links a,.project-link):focus-visible {outline:2px solid #ad577b;outline-offset:3px}
+a,button{-webkit-tap-highlight-color:transparent}
+html:not([data-keyboard-nav]) :is(a,button):focus{outline:none}
+html[data-keyboard-nav] :is(a,button):focus-visible{outline:2px solid #ad577b;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -610,10 +613,10 @@ html[data-pointer-nav] :is(.links a,.project-link):focus {outline:none}
     link.addEventListener("click", () => { projectEntry = link; });
   }
   document.addEventListener("pointerdown", () => {
-    document.documentElement.dataset.pointerNav = "";
+    delete document.documentElement.dataset.keyboardNav;
   }, true);
-  document.addEventListener("keydown", () => {
-    delete document.documentElement.dataset.pointerNav;
+  document.addEventListener("keydown", event => {
+    if (event.key === "Tab" || event.key === "Enter" || event.key === " ") document.documentElement.dataset.keyboardNav = "";
   }, true);
   function routePage(animate) {
     const showAbout = location.hash === "#about";
@@ -627,15 +630,15 @@ html[data-pointer-nav] :is(.links a,.project-link):focus {outline:none}
     if (showProjects) {
       expandExperience(null);
       projects.scrollTop = 0;
-      projects.querySelector("h2").focus({preventScroll:true});
+      if (document.documentElement.hasAttribute("data-keyboard-nav")) projects.querySelector("h2").focus({preventScroll:true});
     } else if (showAbout) {
       about.scrollTop = 0;
-      aboutHeading.focus({preventScroll:true});
+      if (document.documentElement.hasAttribute("data-keyboard-nav")) aboutHeading.focus({preventScroll:true});
     } else if (returningTo) {
       stamps = [];
       needsPaint = true;
       scheduleHomeFrame();
-      returningTo.focus({preventScroll:true});
+      if (document.documentElement.hasAttribute("data-keyboard-nav")) returningTo.focus({preventScroll:true});
     }
   }
   window.addEventListener("hashchange", () => routePage(true));
