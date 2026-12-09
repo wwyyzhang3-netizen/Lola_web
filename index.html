@@ -746,7 +746,7 @@ html[data-keyboard-nav] :is(a,button):focus-visible{outline:2px solid #ad577b;ou
   async function ask(question) {
     if (busy || !question) return;
     busy = true; input.value = ""; syncSend();
-    if (!history.length) log.replaceChildren();
+    log.replaceChildren();
     const letter = addText(log,"div",""); letter.className = "letter";
     const heading = addText(letter,"h3",question);
     const close = addText(heading,"button","");
