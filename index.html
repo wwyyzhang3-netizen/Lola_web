@@ -255,16 +255,27 @@ html:not([data-keyboard-nav]) :is(.links a,.project-link):focus {outline:none}
 a,button{-webkit-tap-highlight-color:transparent}
 html:not([data-keyboard-nav]) :is(a,button):focus{outline:none}
 html[data-keyboard-nav] :is(a,button):focus-visible{outline:2px solid #ad577b;outline-offset:2px}
+.like-wrap {position:relative;display:inline-flex}
+.brand-mark {position:relative;border:0;padding:0}
+.brand-mark[aria-pressed="true"] > svg {fill:white}
+.brand-mark > svg {pointer-events:none}
+.like-note {position:absolute;z-index:5;top:calc(100% + 7px);left:0;width:max-content;max-width:min(280px,84vw);padding:9px 13px;border:1px solid #edcbd9;border-radius:12px;background:#fffafd;color:#79475d;box-shadow:0 5px 18px #92406218;font:14px/1.5 system-ui;pointer-events:none}
+.like-note:empty {display:none}
+.brand-mark svg.like-spark {position:absolute;width:12px;height:12px;fill:#cf648e;stroke:none;opacity:0;animation:like-twinkle .62s ease-out both}
+.like-spark:nth-of-type(2) {left:-7px;top:1px}
+.like-spark:nth-of-type(3) {right:-2px;top:-9px;animation-delay:85ms!important}
+.like-spark:nth-of-type(4) {right:-9px;bottom:0;animation-delay:170ms!important}
+@keyframes like-twinkle {0%{opacity:0;transform:translateY(3px) scale(.4)}40%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-5px) scale(.72)}}
 </style>
 </head>
 <body>
 <header class="nav">
-  <a class="brand" href="#">
-    <span class="brand-mark" aria-hidden="true">
+  <div class="brand"><span class="like-wrap">
+    <button class="brand-mark" type="button" aria-label="喜欢" aria-pressed="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
-    </span>
+    </button><span class="like-note" role="status"></span></span>
     <span class="signature"><em>I'm</em> 张文瑶</span>
-  </a>
+  </div>
   <span class="location"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s6.7-7.1 6.7-12a6.7 6.7 0 1 0-13.4 0C5.3 13.9 12 21 12 21Z"/><circle cx="12" cy="8" r="2.5"/></svg>Lives in Shanghai</span>
   <nav class="links"><a href="#about">关于我</a><a href="#projects">项目经历</a><span class="contact"><a href="mailto:wwyyzhang@163.com">联系我 <svg aria-hidden="true" width="16" height="16" style="vertical-align:-.13em" viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4M6 4h10v10"/></svg></a><span class="email-box"><span class="email-card"><span id="email-address">wwyyzhang@163.com</span><button type="button" aria-label="复制邮箱"><svg class="copy-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="11" height="11" rx="2"/><path d="M4 13H3V3h10v1"/></svg><svg class="check-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 4 4L17 4"/></svg></button></span></span></span></nav>
 </header>
@@ -288,6 +299,35 @@ html[data-keyboard-nav] :is(a,button):focus-visible{outline:2px solid #ad577b;ou
 <main id="projects" hidden aria-labelledby="projects-title"><div class="projects-stage"><a class="about-back" href="#hero"><span aria-hidden="true">←</span>返回首页</a><div class="projects-wrap"><h2 id="projects-title">项目经历</h2><div class="stops"><article class="stop"><div class="stop-clip"><div class="stop-card"><h3><button type="button" aria-controls="experience-0" aria-expanded="false"><span class="project-result"><em>13</em><small>类实物定制</small></span><span class="stop-meta"><span>创业经历</span><span>2025.10 — 至今</span></span><span class="stop-title">AI 宠物周边定制<span class="stop-action"><span>展开</span><i aria-hidden="true"></i></span></span><span class="stop-role">上海麓言科技有限公司 · 创始产品经理</span></button></h3><div class="experience" id="experience-0" inert><div><dl><dt>需求验证</dt><dd>通过 200 份宠物主问卷和 15 次深度访谈，确定目标用户、首发价格带及品类拓展方向。</dd><dt>产品设计</dt><dd>围绕宠物写真、人宠合照和文字创作设计三种体验，提供模板定制和自由排版两条路径，支持手机壳、服饰、木质拼图等 13 类实物周边。</dd><dt>上线交付</dt><dd>完成 11 个页面原型和 3 轮迭代。结合 16 名种子用户的 71 条反馈，改进预览与下单体验，于 2026 年 11 月上线。</dd></dl></div></div></div></div></article><article class="stop"><div class="stop-clip"><div class="stop-card"><h3><button type="button" aria-controls="experience-1" aria-expanded="false"><span class="project-result"><em>27%</em><small>互动率相对提升</small></span><span class="stop-meta"><span>工作经历</span><span>2022.09 — 2025.09</span></span><span class="stop-title">上汽奥迪 App<span class="stop-action"><span>展开</span><i aria-hidden="true"></i></span></span><span class="stop-role">上汽大众汽车有限公司 · 数字化产品经理（兼数据分析）</span></button></h3><div class="experience" id="experience-1" inert><div><dl><dt>会员与社区</dt><dd>负责会员等级、成长进度、升级任务及分级权益展示，设计「发现」信息流和发动态、写文章、写口碑三类发布流程。</dd><dt>车主体验</dt><dd>迭代「上奥汇」车主社区，串联活动发布、报名、签到与回顾，并梳理社区、车辆、互动、服务四类站内消息。</dd><dt>数据与成效</dt><dd>核验埋点，通过 SQL 分析用户留存、内容发布漏斗及互动路径。社区优化上线首月，用户互动率较上月相对提升 27%。</dd></dl></div></div></div></div></article></div></div></div></main>
 <script type="application/json" id="public-profile">[["个人简介", "我叫张文瑶，是 AI 产品经理、数据分析师和创业合伙人。我曾参与上汽奥迪 App 的会员与社区产品，也主导过 AI 宠物写真与周边定制小程序。", "介绍|是谁|叫什么|姓名|背景|经历|职业|岗位|工作|你好|擅长|标签|项目"], ["教育背景", "我在同济大学攻读管理科学与工程，获得硕士学位。", "学校|大学|学历|专业|教育|毕业|硕士|读书|学位|同济"], ["AI 宠物写真与实物定制", "我从 200 份问卷和 15 次深度访谈出发，验证用户需求，设计了宠物写真、人宠合照和文字创作三种体验，并支持手机壳、木质拼图等 13 类实物定制。", "宠物|写真|需求|验证|问卷|访谈|周边|定制|创业|小程序|用户研究|实物|手机壳|拼图"], ["上汽奥迪 App 会员与社区", "我负责会员成长与权益展示、内容发布和车主活动体验。结合 SQL 分析发帖和互动路径，社区优化上线首月，用户互动率较上月相对提升 27%。", "奥迪|社区|车主|上汽|会员|数据|分析|sql|互动率|活跃|增长|汽车"], ["公开联系方式", "可以写邮件联系我，邮箱是 wwyyzhang@163.com。", "邮箱|联系|邮件|email"]]</script>
 <script>
+{
+  const button = document.querySelector(".brand-mark");
+  const note = document.querySelector(".like-note");
+  const messages = ["感谢你的喜欢～", "如果你对我感兴趣，请通过邮箱联系我吧～"];
+  let nextMessage = 0;
+  const dismiss = () => { note.textContent = ""; };
+  button.addEventListener("click", () => {
+    const liked = button.getAttribute("aria-pressed") === "false";
+    button.setAttribute("aria-pressed", String(liked));
+    button.querySelectorAll(".like-spark").forEach(spark => spark.remove());
+    dismiss();
+    if (!liked) return;
+    note.textContent = messages[nextMessage];
+    nextMessage = (nextMessage + 1) % messages.length;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < 3; i++) {
+      const spark = button.firstElementChild.cloneNode(true);
+      spark.setAttribute("aria-hidden", "true");
+      spark.classList.add("like-spark");
+      spark.addEventListener("animationend", () => spark.remove(), {once:true});
+      button.append(spark);
+    }
+  });
+  button.addEventListener("pointerleave", event => { if (event.pointerType !== "touch") dismiss(); });
+  button.addEventListener("blur", dismiss);
+  document.addEventListener("pointerdown", event => { if (!button.contains(event.target)) dismiss(); });
+  window.addEventListener("hashchange", dismiss);
+}
+
 (() => {
   const gallery = document.querySelector(".cards");
   const track = document.createElement("div");
