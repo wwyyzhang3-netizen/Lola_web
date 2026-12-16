@@ -952,14 +952,19 @@ br.mobile-break{display:none}
     log.scrollTop = log.scrollHeight;
     try {
       let result;
-      if (location.protocol.startsWith("http") && document.documentElement.dataset.chat === "live") {
-        const response = await fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,history:history.slice(-4)}),signal:AbortSignal.any([request.signal,AbortSignal.timeout(30000)])});
+      const production = ["https://www.lola-aispace.com", "https://lola-aispace.com"].includes(location.origin);
+      const local = location.protocol.startsWith("http") && document.documentElement.dataset.chat === "live";
+      if (production || local) {
+        const endpoint = production ? "https://api.lola-aispace.com/api/ask" : "/api/ask";
+        const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question,history:history.slice(-4)}),signal:AbortSignal.any([request.signal,AbortSignal.timeout(30000)])});
         if (!response.ok) throw Error();
         result = await response.json();
+        if (typeof result?.answer !== "string" || !result.answer.trim()) throw Error();
       } else { result = localReply(question); }
       if (request.signal.aborted) return;
       body.textContent = result.answer;
-      history.push({question,answer:result.answer});
+      history.push({question,answer:result.answer,source:result.source||"",mode:result.mode||""});
+      if (history.length > 4) history.shift();
     } catch {
       if (request.signal.aborted) return;
       body.textContent = "暂时无法取得回答。";
